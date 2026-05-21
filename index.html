@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>震动按钮</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#f3f4f6;
+
+    font-family:sans-serif;
+}
+
+button{
+
+    width:220px;
+    height:220px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#5b8def;
+
+    color:white;
+    font-size:32px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+
+    transition:0.15s;
+}
+
+button:active{
+
+    transform:scale(0.95);
+
+    box-shadow:
+    0 5px 12px rgba(0,0,0,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button onclick="testVibrate()">
+按一下
+</button>
+
+<script>
+
+function testVibrate(){
+
+    if(navigator.vibrate){
+
+        navigator.vibrate([120,50,120]);
+
+    }else{
+
+        alert("浏览器不支持震动");
+
+    }
+}
+
+</script>
+
+</body>
+</html>
